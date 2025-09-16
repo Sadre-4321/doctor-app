@@ -1,0 +1,59 @@
+# 1 import the express module in your server file that is app.js in this project
+npm i init -y
+
+_____________________installation_____________________
+npm install express chess.js ejs socket.io
+
+
+_____________________import_____________________
+const express = require('express');
+const socket = require('socket.io');
+const http = require('http');
+const {chess} = require('chess.js');
+const ejs = require('ejs');
+const socketIO = require('socket.io'); // what is socket to connect the people with real time like two person chat on whatsapp
+
+
+-define route for the url
+-render ejs template "index"
+-title:"chess game"
+
+
+-socket.io handles connections and events
+- callback executed on client connect
+-server assigned role based on avaialbailty
+      -if slots empty:
+           -Assign role(white or black)
+           -inform player
+      -if slots full:
+           -designate as spectator
+
+
+
+-clients conneections
+   -Assign role based on game  state
+      -If no white player:
+          -Assign white role
+      -If no black player:
+          -Assign black role
+      -Emit playrole event with assigned role
+      - If both slots filled , designate as spectator
+
+--------------------chessgame.js file ka ------------------
+- // iske liye chessgame.js file banaya hai  ab mera frontend jo haijo chalega fone pe ya desktop ab wo connected hai server se "const socket = io();" ye line of the code likhna padega
+
+-- broadcasting :- it is defines as jab user kuch bhej rha hota hai to server wo sabko dikhata hai but kuch user ko server nhi dikhata Examaple- jab hum whatsapp pe chat kr rhe hote hai to sabko dikhta hai hai ek typing ka but khud user nhi dekh sakta hia yahi hai broadcasting 
+- ab hum frontend se kuch bhejenge jiske liye emit ka use krenge 
+
+- chessgame.js hamara frontend hai jaha se maine emit kiya hai backend ko  niche wale line of code me joke app.js me hai
+         - io.on('connection', function(uniquesocket){    // this function runs when a user connects to our application
+           console.log('New user connected');
+
+           uniquesocket.on('communicate',function(){
+           console.log("ready to communicate")
+       })
+    })
+
+
+- now we use the FEN :- Forsyth-Edwards Notation (FEN)
+If you need to describe a position reached during a game of chess, how would you do it? The Forsyth-Edwards Notation (FEN for short) is one of the easiest ways.

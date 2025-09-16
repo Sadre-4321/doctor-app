@@ -1,0 +1,9 @@
+iss practice backendmehumkuch sikhnege backend pe mini project ke sath
+
+setting up parser for form 
+setting up ejs for ejs pages  // for this we install ejs from npm and setup ejs as a view engine
+setting up public static files 
+
+dynamic routing
+  1-dynamic routing
+  2-howto get data coming from frontend at backend route 
